@@ -19,6 +19,7 @@ export default function Navbar({
           style={{ cursor: "pointer" }}
         >
           <div className="navbar-logo-icon">CPD</div>
+          <span className="navbar-brand-text">Continuous Professional Development</span>
         </div>
       </div>
 

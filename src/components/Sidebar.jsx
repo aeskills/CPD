@@ -201,12 +201,13 @@ export default function Sidebar({
               className="submission-card"
               style={{
                 padding: "var(--space-4)",
-                background: "#F7F9FA",
-                borderRadius: "var(--radius-md)",
-                border: "1px solid var(--card-border)",
+                background: "linear-gradient(135deg, #f5f3ff 0%, #ffffff 100%)",
+                borderRadius: "16px",
+                border: "1.5px solid rgba(84, 72, 255, 0.22)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "var(--space-3)",
+                boxShadow: "0 4px 14px rgba(84, 72, 255, 0.06)",
               }}
             >
               <p style={{ fontSize: "var(--text-xs)", color: "var(--text-secondary)", lineHeight: 1.5, margin: 0 }}>
@@ -220,13 +221,13 @@ export default function Sidebar({
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  justify: "center",
+                  justifyContent: "center",
                   gap: "var(--space-2)",
                   padding: "var(--space-2) var(--space-4)",
                   textDecoration: "none",
-                  fontWeight: "600",
+                  fontWeight: "700",
                   fontSize: "var(--text-xs)",
-                  borderRadius: "var(--radius-sm)",
+                  borderRadius: "9999px",
                 }}
               >
                 Submit Project via Google Form ↗

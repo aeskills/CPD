@@ -44,47 +44,25 @@ export default function ModuleSelectionPage({
 
   return (
     <div className="modules-page animate-fade-in">
-      <div
-        className="top-bar-nav"
-        style={{
-          maxWidth: "1280px",
-          width: "100%",
-          margin: "0 auto var(--space-3) auto",
-          display: "flex",
-          justifyContent: "flex-start",
-          alignItems: "center",
-          boxSizing: "border-box",
-        }}
-      >
-        <button
-          onClick={() => onNavigate("landing")}
-          className="btn back-to-home-top"
-          style={{ margin: 0 }}
-        >
-          ← Back to Home
-        </button>
-      </div>
+      <div className="dashboard-header-container">
+        {/* Left: Back to Home */}
+        <div className="dashboard-header-left">
+          <button
+            onClick={() => onNavigate("landing")}
+            className="btn back-to-home-top"
+            style={{ margin: 0 }}
+          >
+            ← Back to Home
+          </button>
+        </div>
 
-      <div
-        className="dashboard-header-container"
-        style={{
-          position: "relative",
-          maxWidth: "1280px",
-          margin: "0 auto var(--space-6) auto",
-          display: "flex",
-          alignItems: "center",
-          justify: "center",
-          width: "100%",
-          minHeight: "75px",
-        }}
-      >
-        {/* Centered Course Dashboard Title */}
-        <div className="modules-header" style={{ margin: "0 auto", textAlign: "center", width: "100%" }}>
-          <h1 style={{ textAlign: "center", margin: "0 0 6px 0" }}>Course Dashboard</h1>
+        {/* Center: Course Dashboard Title */}
+        <div className="modules-header">
+          <h1 style={{ textAlign: "center", margin: "0 0 4px 0" }}>Course Dashboard</h1>
           <p style={{ textAlign: "center", margin: 0 }}>Select a CPD Session to begin your learning journey</p>
         </div>
 
-        {/* Right Corner Certification Notice Card */}
+        {/* Right: Certification Notice Card */}
         <div className="certificate-notice-card animate-fade-in">
           <div style={{ width: "100%" }}>
             <span
@@ -92,10 +70,14 @@ export default function ModuleSelectionPage({
                 fontSize: "10px",
                 fontWeight: "800",
                 textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                color: "#eb1000",
-                display: "block",
-                marginBottom: "2px",
+                letterSpacing: "0.04em",
+                color: "#c40d00",
+                background: "rgba(235, 16, 0, 0.1)",
+                border: "1px solid rgba(235, 16, 0, 0.25)",
+                borderRadius: "9999px",
+                padding: "2px 8px",
+                display: "inline-block",
+                marginBottom: "5px",
               }}
             >
               Important Certification Notice
@@ -117,17 +99,17 @@ export default function ModuleSelectionPage({
                 display: "flex",
                 alignItems: "flex-start",
                 gap: "5px",
-                background: "rgba(235, 16, 0, 0.06)",
-                border: "1px dashed rgba(235, 16, 0, 0.3)",
-                borderRadius: "var(--radius-sm)",
+                background: "rgba(84, 72, 255, 0.06)",
+                border: "1px dashed rgba(84, 72, 255, 0.3)",
+                borderRadius: "10px",
                 padding: "6px 8px",
                 fontSize: "10.5px",
                 fontWeight: "700",
-                color: "#c00000",
+                color: "#4336e6",
                 lineHeight: 1.35,
               }}
             >
-              <span style={{ fontSize: "12px", color: "#eb1000", lineHeight: 1 }}>•</span>
+              <span style={{ fontSize: "12px", color: "#5448ff", lineHeight: 1 }}>•</span>
               <span>Please note that certificates will be released after 45 days of your submission.</span>
             </div>
           </div>
@@ -206,14 +188,14 @@ export default function ModuleSelectionPage({
                     fontWeight: "800",
                     textTransform: "uppercase",
                     letterSpacing: "0.1em",
-                    color: "#eb1000",
+                    color: "#5448ff",
                     margin: 0,
                     display: "flex",
                     alignItems: "center",
                     gap: "6px",
                   }}
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#eb1000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5448ff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                   </svg>
                   Session Preview & Materials
@@ -273,11 +255,11 @@ export default function ModuleSelectionPage({
                       <span
                         style={{
                           fontSize: "10px",
-                          color: "var(--text-muted)",
-                          background: "#F3F4F6",
+                          color: "#4336e6",
+                          background: "#eef2ff",
                           padding: "2px 8px",
-                          borderRadius: "10px",
-                          fontWeight: "600",
+                          borderRadius: "9999px",
+                          fontWeight: "700",
                         }}
                       >
                         Overview
@@ -356,10 +338,11 @@ export default function ModuleSelectionPage({
                       <span
                         style={{
                           fontSize: "10px",
-                          color: "#eb1000",
-                          background: "rgba(235, 16, 0, 0.08)",
+                          color: "#c40d00",
+                          background: "rgba(235, 16, 0, 0.1)",
+                          border: "1px solid rgba(235, 16, 0, 0.22)",
                           padding: "2px 8px",
-                          borderRadius: "10px",
+                          borderRadius: "9999px",
                           fontWeight: "700",
                         }}
                       >
@@ -372,7 +355,7 @@ export default function ModuleSelectionPage({
                         height: "130px",
                         borderRadius: "var(--radius-md)",
                         border: "1px solid #E2E8F0",
-                        background: "linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%)",
+                        background: "linear-gradient(135deg, #F8FAFC 0%, #F5F3FF 100%)",
                         padding: "12px 14px",
                         display: "flex",
                         flexDirection: "column",
@@ -415,12 +398,12 @@ export default function ModuleSelectionPage({
                           gap: "6px",
                           fontWeight: "700",
                           fontSize: "11px",
-                          borderRadius: "6px",
-                          padding: "6px 12px",
-                          background: "#eb1000",
+                          borderRadius: "9999px",
+                          padding: "6px 14px",
+                          background: "linear-gradient(135deg, #eb1000 0%, #c40d00 100%)",
                           color: "#FFFFFF",
                           border: "none",
-                          boxShadow: "0 2px 8px rgba(235, 16, 0, 0.25)",
+                          boxShadow: "0 4px 12px rgba(235, 16, 0, 0.3)",
                           cursor: "pointer",
                           transition: "transform 0.2s ease, background 0.2s ease",
                         }}
@@ -513,11 +496,11 @@ export default function ModuleSelectionPage({
                       <span
                         style={{
                           fontSize: "10px",
-                          color: "var(--text-muted)",
-                          background: "#F3F4F6",
+                          color: "#4336e6",
+                          background: "#eef2ff",
                           padding: "2px 8px",
-                          borderRadius: "10px",
-                          fontWeight: "600",
+                          borderRadius: "9999px",
+                          fontWeight: "700",
                         }}
                       >
                         Overview
@@ -558,12 +541,12 @@ export default function ModuleSelectionPage({
                           gap: "6px",
                           fontWeight: "700",
                           fontSize: "11px",
-                          borderRadius: "6px",
-                          padding: "6px 14px",
-                          background: "#eb1000",
+                          borderRadius: "9999px",
+                          padding: "6px 16px",
+                          background: "linear-gradient(135deg, #eb1000 0%, #c40d00 100%)",
                           color: "#FFFFFF",
                           border: "none",
-                          boxShadow: "0 2px 8px rgba(235, 16, 0, 0.25)",
+                          boxShadow: "0 4px 12px rgba(235, 16, 0, 0.3)",
                           cursor: "pointer",
                         }}
                       >
@@ -651,10 +634,11 @@ export default function ModuleSelectionPage({
                       <span
                         style={{
                           fontSize: "10px",
-                          color: "#eb1000",
-                          background: "rgba(235, 16, 0, 0.08)",
+                          color: "#c40d00",
+                          background: "rgba(235, 16, 0, 0.1)",
+                          border: "1px solid rgba(235, 16, 0, 0.22)",
                           padding: "2px 8px",
-                          borderRadius: "10px",
+                          borderRadius: "9999px",
                           fontWeight: "700",
                         }}
                       >
@@ -696,12 +680,12 @@ export default function ModuleSelectionPage({
                           gap: "6px",
                           fontWeight: "700",
                           fontSize: "11px",
-                          borderRadius: "6px",
-                          padding: "6px 14px",
-                          background: "#eb1000",
+                          borderRadius: "9999px",
+                          padding: "6px 16px",
+                          background: "linear-gradient(135deg, #eb1000 0%, #c40d00 100%)",
                           color: "#FFFFFF",
                           border: "none",
-                          boxShadow: "0 2px 8px rgba(235, 16, 0, 0.25)",
+                          boxShadow: "0 4px 12px rgba(235, 16, 0, 0.3)",
                           cursor: "pointer",
                         }}
                       >
@@ -742,7 +726,7 @@ export default function ModuleSelectionPage({
               {selectedModule.lessonCount} Lessons
             </span>
             <span className="content-pill">
-              <span className="pill-dot" style={{ background: "var(--gold)" }} />
+              <span className="pill-dot" style={{ background: "#0284c7" }} />
               {selectedModule.videoCount} Videos
             </span>
             {selectedModule.quizCount > 0 && (
@@ -753,7 +737,7 @@ export default function ModuleSelectionPage({
             )}
             {selectedModule.resourceSections && selectedModule.resourceSections.length > 0 && (
               <span className="content-pill">
-                <span className="pill-dot" style={{ background: "#a78bfa" }} />
+                <span className="pill-dot" style={{ background: "#5448ff" }} />
                 {selectedModule.resourceSections.reduce((sum, s) => sum + s.resources.length, 0)} Templates
               </span>
             )}

@@ -39,7 +39,7 @@ export default function VideoPlayer({
   };
 
   return (
-    <div style={{ borderRadius: "var(--radius-md)", overflow: "hidden", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+    <div style={{ borderRadius: "16px", overflow: "hidden", boxShadow: "0 10px 30px rgba(15, 23, 42, 0.12)" }}>
       <div className="video-container">
         <div
           id="yt-player-container"
@@ -48,16 +48,16 @@ export default function VideoPlayer({
       </div>
       <div className="video-controls">
         <div className="video-ctrl-group">
-          {/* Play / Pause Primary Red Button */}
+          {/* Play / Pause Primary Button */}
           <button
             className="yt-play-btn"
             onClick={handlePlayPause}
             title={isPlaying ? "Pause" : "Play"}
             style={{
               height: "38px",
-              padding: "0 18px",
-              borderRadius: "8px",
-              background: "#eb1000",
+              padding: "0 20px",
+              borderRadius: "9999px",
+              background: "linear-gradient(135deg, #eb1000 0%, #c40d00 100%)",
               color: "#FFFFFF",
               border: "none",
               fontWeight: "700",
@@ -66,8 +66,8 @@ export default function VideoPlayer({
               alignItems: "center",
               gap: "8px",
               cursor: "pointer",
-              boxShadow: "0 4px 12px rgba(235, 16, 0, 0.3)",
-              transition: "transform 0.2s ease, background 0.2s ease",
+              boxShadow: "0 4px 14px rgba(235, 16, 0, 0.35)",
+              transition: "transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease",
             }}
           >
             {isPlaying ? (

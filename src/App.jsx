@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import { useProgress } from "./hooks/useProgress";
 import { ToastProvider } from "./components/Toast";
 import Navbar from "./components/Navbar";
+import YouTubePromoModal from "./components/YouTubePromoModal";
 import LandingPage from "./pages/LandingPage";
 import ModuleSelectionPage from "./pages/ModuleSelectionPage";
 import SessionPage from "./pages/SessionPage";
@@ -29,6 +30,21 @@ export default function App() {
   const [page, setPage] = useState("landing");
   const [pageData, setPageData] = useState({});
   const [transitioning, setTransitioning] = useState(false);
+  const [showYouTubePromo, setShowYouTubePromo] = useState(false);
+  const [youtubePromoDismissed, setYoutubePromoDismissed] = useState(false);
+
+  // Show the Create Joy Happiness YouTube popup shortly after portal load
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowYouTubePromo(true);
+    }, 350);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleCloseYouTubePromo = useCallback(() => {
+    setShowYouTubePromo(false);
+    setYoutubePromoDismissed(true);
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -43,6 +59,11 @@ export default function App() {
     trackStateSelected(currentState);
     trackPageView(page, page === "session" ? pageData.moduleId || 1 : undefined, currentState);
   }, [page, pageData.moduleId, currentState]);
+
+  // Sync active page attribute on body for contextual AIM-style 3D backgrounds
+  useEffect(() => {
+    document.body.dataset.page = page;
+  }, [page]);
 
   const navigate = useCallback((target, data = {}) => {
     setTransitioning(true);
@@ -73,7 +94,7 @@ export default function App() {
             className={transitioning ? "page-exit-active" : "page-enter-active"}
             style={{
               transition: "opacity 300ms ease, transform 300ms ease",
-              paddingTop: page !== "landing" ? "64px" : "0",
+              paddingTop: page !== "landing" ? "72px" : "0",
             }}
           >
             {page === "landing" && (
@@ -82,6 +103,7 @@ export default function App() {
                 onNavigate={navigate}
                 progress={progress}
                 currentState={currentState}
+                startScheduleTimer={youtubePromoDismissed}
               />
             )}
 
@@ -114,6 +136,11 @@ export default function App() {
               />
             )}
           </main>
+
+          <YouTubePromoModal
+            isOpen={showYouTubePromo}
+            onClose={handleCloseYouTubePromo}
+          />
         </div>
       )}
     </ToastProvider>

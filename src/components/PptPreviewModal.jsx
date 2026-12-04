@@ -19,11 +19,12 @@ export default function PptPreviewModal({ pptTitle, pptLink, onClose }) {
         position: "fixed",
         inset: 0,
         zIndex: 9999,
-        background: "rgba(15, 23, 42, 0.8)",
-        backdropFilter: "blur(8px)",
+        background: "rgba(15, 23, 42, 0.7)",
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
         display: "flex",
         alignItems: "center",
-        justify: "center",
+        justifyContent: "center",
         padding: "20px",
       }}
     >
@@ -32,11 +33,12 @@ export default function PptPreviewModal({ pptTitle, pptLink, onClose }) {
         onClick={(e) => e.stopPropagation()}
         style={{
           background: "#FFFFFF",
-          borderRadius: "16px",
+          borderRadius: "24px",
+          border: "1px solid rgba(0, 0, 0, 0.08)",
           width: "100%",
           maxWidth: "860px",
           overflow: "hidden",
-          boxShadow: "0 20px 50px rgba(0, 0, 0, 0.4)",
+          boxShadow: "0 24px 60px rgba(0, 0, 0, 0.22)",
           display: "flex",
           flexDirection: "column",
           maxHeight: "90vh",
@@ -46,11 +48,11 @@ export default function PptPreviewModal({ pptTitle, pptLink, onClose }) {
         <div
           style={{
             padding: "18px 24px",
-            background: "linear-gradient(135deg, #0F172A 0%, #1E293B 100%)",
+            background: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)",
             color: "#FFFFFF",
             display: "flex",
             alignItems: "center",
-            justify: "space-between",
+            justifyContent: "space-between",
             gap: "16px",
           }}
         >
@@ -234,12 +236,12 @@ export default function PptPreviewModal({ pptTitle, pptLink, onClose }) {
                 gap: "10px",
                 fontWeight: "700",
                 fontSize: "14px",
-                borderRadius: "10px",
+                borderRadius: "9999px",
                 padding: "12px 28px",
-                background: "linear-gradient(135deg, #eb1000 0%, #c40d00 100%)",
+                background: "linear-gradient(135deg, #5448ff 0%, #4336e6 100%)",
                 color: "#FFFFFF",
                 textDecoration: "none",
-                boxShadow: "0 6px 20px rgba(235, 16, 0, 0.35)",
+                boxShadow: "0 6px 20px rgba(84, 72, 255, 0.4)",
                 transition: "transform 0.2s ease, boxShadow 0.2s ease",
               }}
             >
@@ -261,7 +263,7 @@ export default function PptPreviewModal({ pptTitle, pptLink, onClose }) {
             borderTop: "1px solid #E2E8F0",
             display: "flex",
             alignItems: "center",
-            justify: "space-between",
+            justifyContent: "space-between",
             gap: "12px",
           }}
         >
@@ -276,12 +278,12 @@ export default function PptPreviewModal({ pptTitle, pptLink, onClose }) {
                 gap: "6px",
                 fontWeight: "700",
                 fontSize: "12px",
-                borderRadius: "8px",
-                padding: "8px 16px",
-                background: "#eb1000",
+                borderRadius: "9999px",
+                padding: "8px 18px",
+                background: "linear-gradient(135deg, #5448ff 0%, #4336e6 100%)",
                 color: "#FFFFFF",
                 textDecoration: "none",
-                boxShadow: "0 4px 12px rgba(235, 16, 0, 0.25)",
+                boxShadow: "0 4px 14px rgba(84, 72, 255, 0.35)",
               }}
             >
               📥 Download PPTX
@@ -301,9 +303,9 @@ export default function PptPreviewModal({ pptTitle, pptLink, onClose }) {
                   fontWeight: "600",
                   color: "#334155",
                   textDecoration: "none",
-                  border: "1px solid #CBD5E1",
-                  borderRadius: "8px",
-                  padding: "8px 14px",
+                  border: "1.5px solid #CBD5E1",
+                  borderRadius: "9999px",
+                  padding: "8px 16px",
                 }}
               >
                 ↗ Open in Google Slides
@@ -314,7 +316,7 @@ export default function PptPreviewModal({ pptTitle, pptLink, onClose }) {
           <button
             className="btn btn-ghost"
             onClick={onClose}
-            style={{ fontSize: "12px", fontWeight: "600" }}
+            style={{ fontSize: "12px", fontWeight: "600", borderRadius: "9999px" }}
           >
             Close
           </button>

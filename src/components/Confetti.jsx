@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const COLORS = ["#4F46E5", "#F59E0B", "#10B981", "#EF4444", "#3B82F6", "#6366F1", "#FCD34D"];
+const COLORS = ["#5448ff", "#eb1000", "#0284c7", "#f59e0b", "#10b981", "#ec4899", "#a78bfa"];
 
 export default function Confetti({ duration = 3000 }) {
   const containerRef = useRef(null);
