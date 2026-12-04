@@ -2567,6 +2567,8 @@ ul, ol {
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
   box-shadow: 0 10px 28px rgba(84, 72, 255, 0.16), 0 4px 14px rgba(235, 16, 0, 0.1);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   flex-shrink: 0;
@@ -2692,129 +2694,11 @@ ul, ol {
   flex-shrink: 0;
 }
 
-.cpd-cert-click-btn:hover {
+.cpd-cert-click-btn:hover,
+.cpd-cert-capsule:hover .cpd-cert-click-btn {
   transform: translateY(-1px) scale(1.04);
   filter: brightness(1.06);
   box-shadow: 0 8px 24px rgba(84, 72, 255, 0.58);
-}
-
-/* Quick CPD Certificate Modal */
-.cpd-cert-modal {
-  position: relative;
-  width: 100%;
-  max-width: 540px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 24px;
-  padding: 2rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
-  animation: scaleIn 280ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cpd-cert-modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1.15rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #f1f5f9;
-  color: #475569;
-  font-size: 14px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.cpd-cert-modal-close:hover {
-  background: #eb1000;
-  color: #ffffff;
-}
-
-.cpd-cert-modal-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.45rem;
-  margin-bottom: 1.25rem;
-}
-
-.cpd-cert-modal-star {
-  font-size: 2.35rem;
-  line-height: 1;
-}
-
-.cpd-cert-modal-title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0.15rem 0 0;
-}
-
-.cpd-cert-modal-subtitle {
-  font-size: 0.875rem;
-  color: #475569;
-  line-height: 1.5;
-  margin: 0;
-  max-width: 440px;
-}
-
-.cpd-cert-steps-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.cpd-cert-step-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-  background: #f8fafc;
-  padding: 0.85rem 1rem;
-  border-radius: 14px;
-  border: 1px solid #e2e8f0;
-  text-align: left;
-}
-
-.cpd-cert-step-num {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #5448ff, #4336e6);
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 800;
-  flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(84, 72, 255, 0.3);
-}
-
-.cpd-cert-step-item strong {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.15rem;
-}
-
-.cpd-cert-step-item p {
-  font-size: 0.8rem;
-  color: #475569;
-  margin: 0;
-  line-height: 1.45;
-}
-
-.cpd-cert-modal-actions {
-  margin-top: 1.35rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
 }
 
 /* Full-Height Layout — AIM Portal Color Theme & 3D Backdrop */
@@ -3453,9 +3337,6 @@ ul, ol {
   .navbar-yt-tutorials-pill { padding: 6px 9px; font-size: 11px; gap: 5px; }
   .yt-promo-body { padding: 22px 18px 20px; }
   .yt-promo-title { font-size: 17px; }
-  .cpd-cert-modal { padding: 1.45rem 1.25rem; }
-  .cpd-cert-modal-actions { flex-direction: column; }
-  .cpd-cert-modal-actions .btn { width: 100%; }
   .auth-details-side { padding: calc(68px + var(--space-4)) var(--space-3) var(--space-5); }
   .glass-banner { padding: var(--space-2) 0; border-radius: 16px; }
   .auth-logo-header { font-size: var(--text-base); margin-bottom: var(--space-4); }

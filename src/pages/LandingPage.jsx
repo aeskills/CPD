@@ -5,7 +5,6 @@ import { getSchedulerUrl, getStateConfig } from "../utils/stateConfig";
 
 export default function LandingPage({ onNavigate, currentState, startScheduleTimer = true }) {
   const [showScheduleInstruction, setShowScheduleInstruction] = useState(false);
-  const [showQuickCertModal, setShowQuickCertModal] = useState(false);
 
   useEffect(() => {
     if (!startScheduleTimer) return;
@@ -15,15 +14,6 @@ export default function LandingPage({ onNavigate, currentState, startScheduleTim
     }, 4000); // 4 seconds visibility after portal entry
     return () => clearTimeout(timer);
   }, [startScheduleTimer]);
-
-  useEffect(() => {
-    if (!showQuickCertModal) return;
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") setShowQuickCertModal(false);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [showQuickCertModal]);
 
   const handleCTA = () => {
     onNavigate("modules");
@@ -93,8 +83,14 @@ export default function LandingPage({ onNavigate, currentState, startScheduleTim
             {/* Left Column — Quick CPD Capsule + Hero Headline, Description & Important Notice */}
             <div className="glass-banner-left">
               <div className="auth-details-middle">
-                {/* AIM-Style Compact Eye-Catching Quick CPD Certificate Capsule */}
-                <div className="cpd-cert-capsule animate-fade-in">
+                {/* AIM-Style Compact Eye-Catching CPD Certificate Capsule */}
+                <a
+                  href="https://aeskills.github.io/CPD-Certificate/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cpd-cert-capsule animate-fade-in"
+                  title="Get your CPD Certificate"
+                >
                   <div className="cpd-cert-capsule-left">
                     <div className="cpd-cert-icon-star" aria-hidden="true">⭐</div>
                     <div className="cpd-cert-text">
@@ -108,15 +104,11 @@ export default function LandingPage({ onNavigate, currentState, startScheduleTim
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setShowQuickCertModal(true)}
-                    className="cpd-cert-click-btn"
-                  >
+                  <span className="cpd-cert-click-btn">
                     <span>Click Here</span>
                     <span aria-hidden="true">↗</span>
-                  </button>
-                </div>
+                  </span>
+                </a>
 
                 <h1 className="auth-hero-title">
                   Elevate your <span className="text-highlight-red">{stateConfig.heroTitleHighlight || "teaching practice"}</span> with structured, certified learning
@@ -173,90 +165,6 @@ export default function LandingPage({ onNavigate, currentState, startScheduleTim
           </div>
         </div>
       </div>
-
-      {/* Quick CPD Certificate Details Modal (AIM-Style Steps Modal) */}
-      {showQuickCertModal && (
-        <div
-          className="modal-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="quick-cpd-cert-modal-title"
-          onClick={() => setShowQuickCertModal(false)}
-        >
-          <div
-            className="cpd-cert-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="cpd-cert-modal-close"
-              onClick={() => setShowQuickCertModal(false)}
-              aria-label="Close Quick CPD Certificate popup"
-            >
-              ✕
-            </button>
-
-            <div className="cpd-cert-modal-header">
-              <div className="cpd-cert-modal-star" aria-hidden="true">🌟</div>
-              <span className="cpd-cert-tag">CPD CERTIFICATE</span>
-              <h2 id="quick-cpd-cert-modal-title" className="cpd-cert-modal-title">
-                Earn Your CPD Certificate
-              </h2>
-              <p className="cpd-cert-modal-subtitle">
-                Follow three simple steps to complete your Adobe Express for Education CPD session and earn your accredited educator certificate.
-              </p>
-            </div>
-
-            <div className="cpd-cert-steps-list">
-              <div className="cpd-cert-step-item">
-                <span className="cpd-cert-step-num">1</span>
-                <div>
-                  <strong>Attend Live or Self-Paced Session</strong>
-                  <p>Join a scheduled Live CPD Session or explore any session asynchronously from the Course Dashboard.</p>
-                </div>
-              </div>
-              <div className="cpd-cert-step-item">
-                <span className="cpd-cert-step-num">2</span>
-                <div>
-                  <strong>Submit Your Creative Activity Link</strong>
-                  <p>Log in with your school-issued Adobe Express for Education ID and submit your project link via the session submission form.</p>
-                </div>
-              </div>
-              <div className="cpd-cert-step-item">
-                <span className="cpd-cert-step-num">3</span>
-                <div>
-                  <strong>Receive Your Official CPD Certificate</strong>
-                  <p>Earn your accredited Continuous Professional Development certificate recognizing your digital creativity skills.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="cpd-cert-modal-actions">
-              <button
-                type="button"
-                className="btn btn-gold"
-                style={{ flex: 1, height: "44px" }}
-                onClick={() => {
-                  setShowQuickCertModal(false);
-                  handleCTA();
-                }}
-              >
-                Start CPD Course →
-              </button>
-              <a
-                href={schedulerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ghost"
-                style={{ height: "44px" }}
-                onClick={() => setShowQuickCertModal(false)}
-              >
-                📅 Schedule Live
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
